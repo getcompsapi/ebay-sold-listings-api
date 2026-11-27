@@ -37,6 +37,8 @@ Homepage = "https://compsapi.com"
 Documentation = "https://compsapi.com/docs"
 "API reference (OpenAPI)" = "https://api.compsapi.com/openapi.json"
 Pricing = "https://compsapi.com/pricing"
+Source = "https://github.com/getcompsapi/ebay-sold-listings-api"
+Issues = "https://github.com/getcompsapi/ebay-sold-listings-api/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

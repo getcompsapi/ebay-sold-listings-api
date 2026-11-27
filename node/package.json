@@ -19,6 +19,12 @@
     "tcgplayer"
   ],
   "homepage": "https://compsapi.com/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getcompsapi/ebay-sold-listings-api.git",
+    "directory": "node"
+  },
+  "bugs": "https://github.com/getcompsapi/ebay-sold-listings-api/issues",
   "license": "MIT",
   "author": "CompsAPI (https://compsapi.com)",
   "type": "module",
