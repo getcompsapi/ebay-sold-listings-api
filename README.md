@@ -83,6 +83,28 @@ A full before and after: [`examples/python/findcompleteditems_migration.py`](exa
 | [`examples/node/price-guide.ts`](examples/node/price-guide.ts) | TypeScript price guide for a list of items |
 | [`examples/node/new-listings-poll.mjs`](examples/node/new-listings-poll.mjs) | Alert on new live listings |
 
+## MCP server
+
+A hosted MCP server lets AI agents (Claude, Cursor, Cline and others) query the same data. It is read only and has two tools: `search_sold_listings` (sold prices, including the accepted Best Offer price) and `search_live_listings`.
+
+- Endpoint: `https://api.compsapi.com/mcp` (Streamable HTTP)
+- Auth: `Authorization: Bearer sk_live_...` with a free key from [compsapi.com](https://compsapi.com)
+- Registry: `com.compsapi/ebay-sold-listings` in the official MCP registry, also on [Glama](https://glama.ai/mcp/connectors/com.compsapi/ebay-sold-listings)
+
+```json
+{
+  "mcpServers": {
+    "compsapi": {
+      "type": "streamableHttp",
+      "url": "https://api.compsapi.com/mcp",
+      "headers": { "Authorization": "Bearer sk_live_YOUR_KEY" }
+    }
+  }
+}
+```
+
+Setup steps for agents are in [llms-install.md](llms-install.md).
+
 ## FAQ
 
 **Does the eBay API return sold listings?** Not for most developers. The Finding API that had `findCompletedItems` is shut down, the Browse API returns live listings only, and Marketplace Insights (sold items) is limited to approved partners.
@@ -93,7 +115,7 @@ A full before and after: [`examples/python/findcompleteditems_migration.py`](exa
 
 **Is there a free tier?** 100 requests a month, no card. Paid plans start at $9 a month; see [pricing](https://compsapi.com/pricing).
 
-**Can an AI agent use it?** There is a hosted MCP server: see [the docs](https://compsapi.com/docs#mcp).
+**Can an AI agent use it?** There is a hosted MCP server: see [MCP server](#mcp-server) and [the docs](https://compsapi.com/docs#mcp).
 
 ## Tests
 
